@@ -32,7 +32,7 @@ df.duplicated().sum()
 
 df = df.drop_duplicates()
 
-df = df.dropna(subset=["Text;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"])
+df = df.dropna(subset=["Text"])
 
 import re
 import nltk
@@ -48,7 +48,7 @@ def clean_text(text):
  text = [word for word in text if word not in stop_words]
  return " ".join(text)
 
-df["Text;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"] = df["Text;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"].apply(clean_text)
+df["Text"] = df["Text"].apply(clean_text)
 
 df["Score"].value_counts().sort_index().plot(kind="bar")
 
@@ -61,7 +61,7 @@ df.groupby("ProductId")["Score"].mean().sort_values().head(10)
 
 df["ProductId"].value_counts().head(10).plot(kind="bar")
 
-df["review_length"] = df["Text;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"].apply(len)
+df["review_length"] = df["Text"].apply(len)
 df.groupby("Score")["review_length"].mean().plot(kind="bar")
 
 df["review_date"] = pd.to_datetime(df["Time"], unit='s')
@@ -85,7 +85,7 @@ from textblob import TextBlob
 def get_sentiment_score(text):
  return TextBlob(text).sentiment.polarity
 
-df["sentiment_score"] = df["Text;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"].apply(get_sentiment_score)
+df["sentiment_score"] = df["Text"].apply(get_sentiment_score)
 
 df
 
