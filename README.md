@@ -64,4 +64,6 @@ nltk.download('stopwords')
 - 原始資料讀取時使用了 `on_bad_lines='warn'` 參數以跳過格式錯誤的行。
 
 ---
-*Created by [Your Name/GitHub Username]*
+*Created by [Your Name/GitHub Username]*<img width="1298" height="725" alt="amazon dashboard" src="https://github.com/user-attachments/assets/955a5999-7fef-4eea-8f3b-6a85705bc7e3" />
+
+
